@@ -1,0 +1,7 @@
+{
+  "name": "gtc-partner",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

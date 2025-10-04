@@ -1,0 +1,102 @@
+<ion-progress-bar color="secondary" [type]="progress.type" [value]="progress.value"></ion-progress-bar>
+
+<ion-content fullscreen class="myContentSign">
+  <div id="header">
+    <img src="../../../assets/logo.svg" />
+    <div style="text-align: center;">
+      <h1 *ngIf="!confirmPhone">NUEVO USUARIO</h1>
+      <h1 *ngIf="confirmPhone">VALIDAR DISPOSITIVO</h1>
+    </div>
+
+  </div>
+  <div *ngIf="!confirmPhone">
+    <form id="form" [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
+      <ion-item class="ion-margin-bottom">
+        <ion-input type="text" placeholder="Nombre de usuario" formControlName="userName">
+          <ion-icon name="person-circle-outline"></ion-icon>
+        </ion-input>
+      </ion-item>
+      <div class="error_message" *ngIf="submitted && f.userName.errors">
+        <ion-text *ngIf="f.userName.errors.required">{{errorsForm.required}}</ion-text>
+        <ion-text *ngIf="f.userName.errors.minlength">{{errorsForm.minLength}} 4</ion-text>
+      </div>
+
+      <ion-item class="ion-margin-bottom">
+        <ion-input type="text" placeholder="Correo electrónico" formControlName="email">
+          <ion-icon name="mail-outline"></ion-icon>
+        </ion-input>
+      </ion-item>
+      <div class="error_message" *ngIf="submitted && f.email.errors">
+        <ion-text *ngIf="f.email.errors.required">{{errorsForm.required}}</ion-text>
+        <ion-text *ngIf="f.email.errors.minlength">{{errorsForm.invalidEmail}} 4</ion-text>
+      </div>
+
+      <ion-item class="ion-margin-bottom">
+        <ion-input type="tel" placeholder="+56987654321" formControlName="celular">
+          <ion-icon name="call-outline"></ion-icon>
+        </ion-input>
+      </ion-item>
+      <div class="error_message" *ngIf="submitted && f.celular.errors">
+        <ion-text *ngIf="f.celular.errors.required">{{errorsForm.required}}</ion-text>
+      </div>
+
+      <ion-item class="ion-margin-bottom">
+        <ion-input type="password" placeholder="Contraseña" formControlName="password">
+          <ion-icon name="lock-closed"></ion-icon>
+        </ion-input>
+      </ion-item>
+      <div class="error_message" *ngIf="submitted && f.password.errors">
+        <ion-text *ngIf="f.password.errors.required">{{errorsForm.required}}</ion-text>
+        <ion-text *ngIf="f.password.errors.minlength">{{errorsForm.minLength}} 4</ion-text>
+        <ion-text *ngIf="f.password.errors.mustMatch">{{errorsForm.matchError}}</ion-text>
+      </div>
+
+      <ion-item class="ion-margin-bottom">
+        <ion-input type="password" placeholder="Cofirmar contraseña" formControlName="passwordConfirmation">
+          <ion-icon name="lock-closed"></ion-icon>
+        </ion-input>
+      </ion-item>
+      <div class="error_message" *ngIf="submitted && f.passwordConfirmation.errors">
+        <ion-text *ngIf="f.passwordConfirmation.errors.required">{{errorsForm.required}}</ion-text>
+        <ion-text *ngIf="f.passwordConfirmation.errors.minlength">{{errorsForm.minLength}} 4</ion-text>
+        <ion-text *ngIf="f.passwordConfirmation.errors.mustMatch">{{errorsForm.matchError}}</ion-text>
+      </div>
+
+      <ion-button type="submit" expand="block">Registrar</ion-button>
+    </form>
+  </div>
+
+  <div *ngIf="confirmPhone">
+    <form id="form" [formGroup]="validationFormCode" (ngSubmit)="confirmCode()">
+      <div class="alert alert-primary alert-dismissible fade show" role="alert">
+        <strong>Hemos enviado un código al dispositivo
+          Por favor, ingresa a continuación el código</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+
+      <ion-item class="ion-margin-bottom">
+        <ion-input type="text" placeholder="Codigo de confirmación" formControlName="authCode">
+          <ion-icon name="lock-closed"></ion-icon>
+        </ion-input>
+      </ion-item>
+      <div class="error_message" *ngIf="submitted && g.authCode.errors">
+        <div *ngIf="g.authCode.errors.required">{{errorsForm.required}}</div>
+      </div>
+
+      <div>
+        <ion-button type="submit" expand="block">
+          Confirmar registro
+        </ion-button>
+        <ion-button type="button" expand="block" (click)="resendCode()" color="light">
+          Reenviar código
+        </ion-button>
+      </div>
+
+    </form>
+
+  </div>
+  <app-titulo-auth [tipo]="1"></app-titulo-auth>
+</ion-content>
+
+<app-footer></app-footer>

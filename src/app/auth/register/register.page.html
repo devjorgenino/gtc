@@ -1,0 +1,644 @@
+<!-- <ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button color="primary">
+        <ion-back-button (click)="irLogin()"></ion-back-button>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header> -->
+<ion-progress-bar [type]="progress.type" [value]="progress.value"></ion-progress-bar>
+<ion-content class="login">
+  <div class="login-form">
+    <div id="header">
+      <img src="../../../assets/logo.svg" />
+      <h1>NUEVO USUARIO</h1>
+    </div>
+    <nav>
+      <div class="nav nav-pills nav-justified" id="nav-tab" role="tablist">
+
+        <a class="nav-link nav-pers active" id="nav-camion-tab" data-bs-toggle="tab" href="#nav-camion" role="tab"
+          aria-controls="nav-camion" aria-selected="true">Camión</a>
+
+        <a [class]="isReadyToCamionSend ? 'nav-link nav-pers' : 'nav-link nav-pers disabled'" id="nav-rampla-tab"
+          data-bs-toggle="tab" href="#nav-rampla" role="tab" aria-controls="nav-rampla" aria-selected="false">Rampla</a>
+
+        <a [class]="isReadyToRamplaSend ? 'nav-link nav-pers' : 'nav-link nav-pers disabled'" id="nav-empresa-tab"
+          data-bs-toggle="tab" href="#nav-empresa" role="tab" aria-controls="nav-empresa"
+          aria-selected="false">Empresa</a>
+
+        <a [class]="isReadyToEmpresaSend ? 'nav-link nav-pers' : 'nav-link nav-pers disabled'" id="nav-contacto-tab"
+          data-bs-toggle="tab" href="#nav-contacto" role="tab" aria-controls="nav-contacto"
+          aria-selected="false">Contacto</a>
+
+      </div>
+    </nav>
+    <div class="tab-content" id="nav-tabContent">
+      <!-- TruckForm -->
+      <div class="tab-pane fade show active" id="nav-camion" role="tabpanel" aria-labelledby="nav-camion-tab">
+        <app-truck-form></app-truck-form>
+      </div>
+      <!-- RamplaForm -->
+      <div class="tab-pane fade" id="nav-rampla" role="tabpanel" aria-labelledby="nav-rampla-tab">
+        <form class="form-pers" [formGroup]="RamplaForm" (ngSubmit)="tabSiguiente1()">
+          <ion-list>
+            <ion-item class="ion-margin-bottom">
+              <ion-input type="text" placeholder="Patente" formControlName="patente"></ion-input>
+            </ion-item>
+            <ion-text color="danger">
+              <p *ngIf="RamplaForm.controls.patente.errors?.required && (RamplaForm.controls.patente.touched || RamplaForm.controls.patente.dirty)"
+                class="ion-padding-start">
+                El campo es obligatorio.
+              </p>
+              <p *ngIf="RamplaForm.controls.patente.errors?.minlength && (RamplaForm.controls.patente.touched || RamplaForm.controls.patente.dirty)"
+                class="ion-padding-start">
+                El campo tiene que tener al menos 6 caracteres.
+              </p>
+              <p *ngIf="RamplaForm.controls.patente.errors?.maxlength && (RamplaForm.controls.patente.touched || RamplaForm.controls.patente.dirty)"
+                class="ion-padding-start">
+                El campo tiene que tener maximo 6 caracteres.
+              </p>
+              <p *ngIf="RamplaForm.controls.patente.errors?.pattern && (RamplaForm.controls.patente.touched || RamplaForm.controls.patente.dirty)"
+                class="ion-padding-start">
+                Solo alfanúmericos.
+              </p>
+            </ion-text>
+
+            <ion-item class="ion-margin-bottom">
+              <ion-label>Marca</ion-label>
+              <ion-select formControlName="marca" [disabled]="isLoading"
+                (ionChange)="getTipoAutosList($any($event.target).value,'FLOTAMODELO')">
+                <ion-select-option value="">*</ion-select-option>
+                <ion-select-option *ngFor="let i of listTipoAutos.marcas" [value]="i.paramID">{{i.nombre}}
+                </ion-select-option>
+              </ion-select>
+            </ion-item>
+            <ion-text color="danger">
+              <p *ngIf="RamplaForm.controls.marca.errors?.required && (RamplaForm.controls.marca.touched || RamplaForm.controls.marca.dirty)"
+                class="ion-padding-start">
+                El campo es obligatorio.
+              </p>
+            </ion-text>
+
+            <ion-item class="ion-margin-bottom">
+              <ion-label>Modelo</ion-label>
+              <ion-select formControlName="modelo">
+                <ion-select-option value="">*</ion-select-option>
+                <ion-select-option *ngFor="let i of listTipoAutos.modelosRampla" [value]="i.paramID">{{i.nombre}}
+                </ion-select-option>
+              </ion-select>
+            </ion-item>
+            <ion-text color="danger">
+              <p *ngIf="RamplaForm.controls.modelo.errors?.required && (RamplaForm.controls.modelo.touched || RamplaForm.controls.modelo.dirty)"
+                class="ion-padding-start">
+                El campo es obligatorio.
+              </p>
+            </ion-text>
+
+            <ion-item class="ion-margin-bottom">
+              <ion-label>Tipo</ion-label>
+              <ion-select formControlName="tipoRampla">
+                <ion-select-option value="">*</ion-select-option>
+                <ion-select-option *ngFor="let i of listTipoAutos.tipos" [value]="i.paramID">{{i.nombre}}
+                </ion-select-option>
+              </ion-select>
+            </ion-item>
+            <ion-text color="danger">
+              <p *ngIf="RamplaForm.controls.tipoRampla.errors?.required && (RamplaForm.controls.tipoRampla.touched || RamplaForm.controls.tipoRampla.dirty)"
+                class="ion-padding-start">
+                El campo es obligatorio.
+              </p>
+            </ion-text>
+
+            <ion-item class="ion-margin-bottom">
+              <ion-input type="number" min="1970" placeholder="Año" formControlName="year"></ion-input>
+            </ion-item>
+            <ion-text color="danger">
+              <p *ngIf="RamplaForm.controls.year.errors?.required && (RamplaForm.controls.year.touched || RamplaForm.controls.year.dirty)"
+                class="ion-padding-start">
+                El campo es obligatorio.
+              </p>
+              <p *ngIf="RamplaForm.controls.year.errors?.pattern && (RamplaForm.controls.year.touched || RamplaForm.controls.year.dirty)"
+                class="ion-padding-start">
+                Solo númericos.
+              </p>
+            </ion-text>
+
+            <ion-item class="ion-margin-bottom">
+              <ion-input type="text" placeholder="Motor" formControlName="motor"></ion-input>
+            </ion-item>
+            <ion-text color="danger">
+              <p *ngIf="RamplaForm.controls.motor.errors?.required && (RamplaForm.controls.motor.touched || RamplaForm.controls.motor.dirty)"
+                class="ion-padding-start">
+                El campo es obligatorio.
+              </p>
+              <p *ngIf="RamplaForm.controls.motor.errors?.minlength && (RamplaForm.controls.motor.touched || RamplaForm.controls.motor.dirty)"
+                class="ion-padding-start">
+                El campo tiene que tener al menos 5 caracteres.
+              </p>
+              <p *ngIf="RamplaForm.controls.motor.errors?.maxlength && (RamplaForm.controls.motor.touched || RamplaForm.controls.motor.dirty)"
+                class="ion-padding-start">
+                El campo tiene que tener maximo 100 caracteres.
+              </p>
+              <p *ngIf="RamplaForm.controls.motor.errors?.pattern && (RamplaForm.controls.motor.touched || RamplaForm.controls.motor.dirty)"
+                class="ion-padding-start">
+                El campo solo acepta alfanumericos
+              </p>
+            </ion-text>
+
+            <ion-item class="ion-margin-bottom">
+              <ion-input type="text" placeholder="Chasis" formControlName="chasis"></ion-input>
+            </ion-item>
+            <ion-text color="danger">
+              <p *ngIf="RamplaForm.controls.chasis.errors?.required && (RamplaForm.controls.chasis.touched || RamplaForm.controls.chasis.dirty)"
+                class="ion-padding-start">
+                El campo es obligatorio.
+              </p>
+              <p *ngIf="RamplaForm.controls.chasis.errors?.minlength && (RamplaForm.controls.chasis.touched || RamplaForm.controls.chasis.dirty)"
+                class="ion-padding-start">
+                El campo tiene que tener al menos 5 caracteres.
+              </p>
+              <p *ngIf="RamplaForm.controls.chasis.errors?.maxlength && (RamplaForm.controls.chasis.touched || RamplaForm.controls.chasis.dirty)"
+                class="ion-padding-start">
+                El campo tiene que tener maximo 100 caracteres.
+              </p>
+              <p *ngIf="RamplaForm.controls.chasis.errors?.pattern && (RamplaForm.controls.chasis.touched || RamplaForm.controls.chasis.dirty)"
+                class="ion-padding-start">
+                El campo solo acepta alfanumericos
+              </p>
+            </ion-text>
+
+            <ion-item class="ion-margin-bottom">
+              <ion-label text-wrap style="margin-left: 5px; text-align: center;">
+                <ion-text>
+                  <div *ngIf="RamplaForm.value.fotografiaRampla !== null && RamplaForm.value.fotografiaRampla !== ''"
+                    class="thumnails">
+                    <div class="list-thumbnail">
+                      <div align="center">
+                        <img [src]="RamplaForm.value.fotografiaRampla.url" [alt]="RamplaForm.value.fotografiaRampla.alt"
+                          style="width: 100px; height: 100px;      -moz-border-radius: 50%; -webkit-border-radius: 50%; border-radius: 50%;">
+                      </div>
+                    </div>
+                  </div>
+                  <label *ngIf="isBrowser">
+                    <ion-button type="button" shape="round" color="secondary">
+                      <ion-icon slot="start" name="images"></ion-icon>
+                      <ion-text style="padding-left: 5px;">Fotografia camión</ion-text>
+                    </ion-button>
+                    <input type="file" style="display: none;"
+                      (change)="selectFilesRampla($event,'fotografiaRampla',21)">
+                  </label>
+                  <ion-button *ngIf="!isBrowser" type="button" shape="round" color="secondary"
+                    (click)="selectFilesRampla('false','fotografiaRampla',21)">
+                    <ion-icon slot="start" name="images"></ion-icon>
+                    <ion-text style="padding-left: 5px;">Fotografia camión</ion-text>
+                  </ion-button>
+                </ion-text>
+              </ion-label>
+            </ion-item>
+            <ion-text color="danger">
+              <p *ngIf="RamplaForm.controls.fotografiaRampla.errors?.required && (RamplaForm.controls.fotografiaRampla.touched || RamplaForm.controls.fotografiaRampla.dirty)"
+                class="ion-padding-start">
+                El campo es obligatorio.
+              </p>
+            </ion-text>
+
+            <ion-item class="ion-margin-bottom">
+              <ion-label text-wrap style="margin-left: 5px; text-align: center;">
+                <ion-text>
+                  <div *ngIf="RamplaForm.value.padron !== null && RamplaForm.value.padron !== ''" class="thumnails">
+                    <div class="list-thumbnail">
+                      <div align="center">
+                        <img [src]="RamplaForm.value.padron.url" [alt]="RamplaForm.value.padron.alt"
+                          style="width: 100px; height: 100px;      -moz-border-radius: 50%; -webkit-border-radius: 50%; border-radius: 50%;">
+                      </div>
+                    </div>
+                  </div>
+                  <label *ngIf="isBrowser">
+                    <ion-button type="button" shape="round" color="secondary">
+                      <ion-icon slot="start" name="images"></ion-icon>
+                      <ion-text style="padding-left: 5px;">Seleccione Padron</ion-text>
+                    </ion-button>
+                    <input type="file" style="display: none;" (change)="selectFilesRampla($event,'padron',22)">
+                  </label>
+                  <ion-button *ngIf="!isBrowser" type="button" shape="round" color="secondary"
+                    (click)="selectFilesRampla('false','padron',22)">
+                    <ion-icon slot="start" name="images"></ion-icon>
+                    <ion-text style="padding-left: 5px;">Seleccione Padron</ion-text>
+                  </ion-button>
+                </ion-text>
+              </ion-label>
+            </ion-item>
+            <ion-text color="danger">
+              <p *ngIf="RamplaForm.controls.padron.errors?.required && (RamplaForm.controls.padron.touched || RamplaForm.controls.padron.dirty)"
+                class="ion-padding-start">
+                El campo es obligatorio.
+              </p>
+            </ion-text>
+
+            <ion-item class="ion-margin-bottom">
+              <ion-label text-wrap style="margin-left: 5px; text-align: center;">
+                <ion-text>
+                  <div *ngIf="RamplaForm.value.seguro !== null && RamplaForm.value.seguro !== ''" class="thumnails">
+                    <div class="list-thumbnail">
+                      <div align="center">
+                        <img [src]="RamplaForm.value.seguro.url" [alt]="RamplaForm.value.seguro.alt"
+                          style="width: 100px; height: 100px;      -moz-border-radius: 50%; -webkit-border-radius: 50%; border-radius: 50%;">
+                      </div>
+                    </div>
+                  </div>
+                  <label *ngIf="isBrowser">
+                    <ion-button type="button" shape="round" color="secondary">
+                      <ion-icon slot="start" name="images"></ion-icon>
+                      <ion-text style="padding-left: 5px;">Seleccione seguro</ion-text>
+                    </ion-button>
+                    <input type="file" style="display: none;" (change)="selectFilesRampla($event,'seguro',23)">
+                  </label>
+                  <ion-button *ngIf="!isBrowser" type="button" shape="round" color="secondary"
+                    (click)="selectFilesRampla('false','seguro',23)">
+                    <ion-icon slot="start" name="images"></ion-icon>
+                    <ion-text style="padding-left: 5px;">Seleccione seguro</ion-text>
+                  </ion-button>
+                </ion-text>
+              </ion-label>
+            </ion-item>
+            <ion-text color="danger">
+              <p *ngIf="RamplaForm.controls.seguro.errors?.required && (RamplaForm.controls.seguro.touched || RamplaForm.controls.seguro.dirty)"
+                class="ion-padding-start">
+                El campo es obligatorio.
+              </p>
+            </ion-text>
+
+            <ion-item class="ion-margin-bottom">
+              <ion-label text-wrap style="margin-left: 5px; text-align: center;">
+                <ion-text>
+                  <div *ngIf="RamplaForm.value.revision !== null && RamplaForm.value.revision !== ''" class="thumnails">
+                    <div class="list-thumbnail">
+                      <div align="center">
+                        <img [src]="RamplaForm.value.revision.url" [alt]="RamplaForm.value.revision.alt"
+                          style="width: 100px; height: 100px;      -moz-border-radius: 50%; -webkit-border-radius: 50%; border-radius: 50%;">
+                      </div>
+                    </div>
+                  </div>
+                  <label *ngIf="isBrowser">
+                    <ion-button type="button" shape="round" color="secondary">
+                      <ion-icon slot="start" name="images"></ion-icon>
+                      <ion-text style="padding-left: 5px;">Seleccione revisión</ion-text>
+                    </ion-button>
+                    <input type="file" style="display: none;" (change)="selectFilesRampla($event,'revision',24)">
+                  </label>
+                  <ion-button *ngIf="!isBrowser" type="button" shape="round" color="secondary"
+                    (click)="selectFilesRampla('false','revision',24)">
+                    <ion-icon slot="start" name="images"></ion-icon>
+                    <ion-text style="padding-left: 5px;">Seleccione revisión</ion-text>
+                  </ion-button>
+                </ion-text>
+              </ion-label>
+            </ion-item>
+            <ion-text color="danger">
+              <p *ngIf="RamplaForm.controls.revision.errors?.required && (RamplaForm.controls.revision.touched || RamplaForm.controls.revision.dirty)"
+                class="ion-padding-start">
+                El campo es obligatorio.
+              </p>
+            </ion-text>
+
+
+          </ion-list>
+          <div style="text-align: center;">
+            <ion-button type="button" [disabled]="!isReadyToRamplaSend || isLoading" (click)="tabSiguiente1()">Siguiente
+            </ion-button>
+          </div>
+        </form>
+      </div>
+      <!-- CompanyForm -->
+      <div class="tab-pane fade" id="nav-empresa" role="tabpanel" aria-labelledby="nav-empresa-tab">
+        <form class="form-pers" [formGroup]="EmpresaForm" (ngSubmit)="tabSiguiente2()">
+          <ion-list>
+            <ion-item class="ion-margin-bottom">
+              <ion-input type="text" placeholder="RUT" formControlName="rutEmpresa"></ion-input>
+            </ion-item>
+            <ion-text color="danger">
+              <p *ngIf="EmpresaForm.controls.rutEmpresa.errors?.required && (EmpresaForm.controls.rutEmpresa.touched || EmpresaForm.controls.rutEmpresa.dirty)"
+                class="ion-padding-start">
+                El campo es obligatorio.
+              </p>
+              <p *ngIf="EmpresaForm.controls.rutEmpresa.errors?.minlength && (EmpresaForm.controls.rutEmpresa.touched || EmpresaForm.controls.rutEmpresa.dirty)"
+                class="ion-padding-start">
+                El campo tiene que tener al menos 9 caracteres.
+              </p>
+              <p *ngIf="EmpresaForm.controls.rutEmpresa.errors?.maxlength && (EmpresaForm.controls.rutEmpresa.touched || EmpresaForm.controls.rutEmpresa.dirty)"
+                class="ion-padding-start">
+                El campo tiene que tener maximo 10 caracteres.
+              </p>
+              <p *ngIf="EmpresaForm.controls.rutEmpresa.errors?.invalidRut && (EmpresaForm.controls.rutEmpresa.touched || EmpresaForm.controls.rutEmpresa.dirty)"
+                class="ion-padding-start">
+                El rut es invalido
+              </p>
+            </ion-text>
+
+            <ion-item class="ion-margin-bottom">
+              <ion-input type="text" placeholder="Razon social" formControlName="razonsocial"></ion-input>
+            </ion-item>
+            <ion-text color="danger">
+              <p *ngIf="EmpresaForm.controls.razonsocial.errors?.required && (EmpresaForm.controls.razonsocial.touched || EmpresaForm.controls.razonsocial.dirty)"
+                class="ion-padding-start">
+                El campo es obligatorio.
+              </p>
+              <p *ngIf="EmpresaForm.controls.razonsocial.errors?.minlength && (EmpresaForm.controls.razonsocial.touched || EmpresaForm.controls.razonsocial.dirty)"
+                class="ion-padding-start">
+                El campo tiene que tener al menos 10 caracteres.
+              </p>
+              <p *ngIf="EmpresaForm.controls.razonsocial.errors?.maxlength && (EmpresaForm.controls.razonsocial.touched || EmpresaForm.controls.razonsocial.dirty)"
+                class="ion-padding-start">
+                El campo tiene que tener maximo 100 caracteres.
+              </p>
+            </ion-text>
+
+            <ion-item class="ion-margin-bottom">
+              <ion-textarea placeholder="Dirección" formControlName="direccion"></ion-textarea>
+            </ion-item>
+            <ion-text color="danger">
+              <p *ngIf="EmpresaForm.controls.direccion.errors?.required && (EmpresaForm.controls.direccion.touched || EmpresaForm.controls.direccion.dirty)"
+                class="ion-padding-start">
+                El campo es obligatorio.
+              </p>
+              <p *ngIf="EmpresaForm.controls.direccion.errors?.minlength && (EmpresaForm.controls.direccion.touched || EmpresaForm.controls.direccion.dirty)"
+                class="ion-padding-start">
+                El campo tiene que tener al menos 10 caracteres.
+              </p>
+              <p *ngIf="EmpresaForm.controls.direccion.errors?.maxlength && (EmpresaForm.controls.direccion.touched || EmpresaForm.controls.direccion.dirty)"
+                class="ion-padding-start">
+                El campo tiene que tener maximo 100 caracteres.
+              </p>
+            </ion-text>
+
+            <ion-item class="ion-margin-bottom">
+              <ion-label>Comuna</ion-label>
+              <ion-select formControlName="comuna" [disabled]="isLoading"
+                (ionChange)="getCiudadesList($any($event.target).value)">
+                <ion-select-option value="">*</ion-select-option>
+                <ion-select-option *ngFor="let i of listComunas" [value]="i.paramID">{{i.nombre}}</ion-select-option>
+              </ion-select>
+            </ion-item>
+            <ion-text color="danger">
+              <p *ngIf="EmpresaForm.controls.comuna.errors?.required && (EmpresaForm.controls.comuna.touched || EmpresaForm.controls.comuna.dirty)"
+                class="ion-padding-start">
+                El campo es obligatorio.
+              </p>
+            </ion-text>
+
+            <ion-item class="ion-margin-bottom">
+              <ion-label>Ciudad</ion-label>
+              <ion-select formControlName="ciudad" [disabled]="isLoading">
+                <ion-select-option value="">*</ion-select-option>
+                <ion-select-option *ngFor="let i of listCiudades" [value]="i.paramID">{{i.nombre}}</ion-select-option>
+              </ion-select>
+            </ion-item>
+            <ion-text color="danger">
+              <p *ngIf="EmpresaForm.controls.ciudad.errors?.required && (EmpresaForm.controls.ciudad.touched || EmpresaForm.controls.ciudad.dirty)"
+                class="ion-padding-start">
+                El campo es obligatorio.
+              </p>
+            </ion-text>
+
+
+
+            <ion-item class="ion-margin-bottom">
+              <ion-input type="text" placeholder="Giro" formControlName="giro"></ion-input>
+            </ion-item>
+            <ion-text color="danger">
+              <p *ngIf="EmpresaForm.controls.giro.errors?.required && (EmpresaForm.controls.giro.touched || EmpresaForm.controls.giro.dirty)"
+                class="ion-padding-start">
+                El campo es obligatorio.
+              </p>
+              <p *ngIf="EmpresaForm.controls.giro.errors?.minlength && (EmpresaForm.controls.giro.touched || EmpresaForm.controls.giro.dirty)"
+                class="ion-padding-start">
+                El campo tiene que tener al menos 10 caracteres.
+              </p>
+              <p *ngIf="EmpresaForm.controls.giro.errors?.maxlength && (EmpresaForm.controls.giro.touched || EmpresaForm.controls.giro.dirty)"
+                class="ion-padding-start">
+                El campo tiene que tener maximo 100 caracteres.
+              </p>
+            </ion-text>
+
+            <ion-item class="ion-margin-bottom">
+              <ion-input type="text" placeholder="Email" formControlName="email"></ion-input>
+            </ion-item>
+            <ion-text color="danger">
+              <p *ngIf="EmpresaForm.controls.email.errors?.email && (EmpresaForm.controls.email.touched || EmpresaForm.controls.email.dirty)"
+                class="ion-padding-start">
+                No es un email
+              </p>
+              <p *ngIf="EmpresaForm.controls.email.errors?.required && (EmpresaForm.controls.email.touched || EmpresaForm.controls.email.dirty)"
+                class="ion-padding-start">
+                El campo es obligatorio.
+              </p>
+              <p *ngIf="EmpresaForm.controls.email.errors?.minlength && (EmpresaForm.controls.email.touched || EmpresaForm.controls.email.dirty)"
+                class="ion-padding-start">
+                El campo tiene que tener al menos 4 caracteres.
+              </p>
+              <p *ngIf="EmpresaForm.controls.email.errors?.maxlength && (EmpresaForm.controls.email.touched || EmpresaForm.controls.email.dirty)"
+                class="ion-padding-start">
+                El campo tiene que tener maximo 50 caracteres.
+              </p>
+            </ion-text>
+
+            <ion-item class="ion-margin-bottom">
+              <ion-textarea placeholder="Descripción de la flota" formControlName="flotaDesc"></ion-textarea>
+            </ion-item>
+            <ion-text color="danger">
+              <p *ngIf="EmpresaForm.controls.flotaDesc.errors?.required && (EmpresaForm.controls.flotaDesc.touched || EmpresaForm.controls.flotaDesc.dirty)"
+                class="ion-padding-start">
+                El campo es obligatorio.
+              </p>
+              <p *ngIf="EmpresaForm.controls.flotaDesc.errors?.minlength && (EmpresaForm.controls.flotaDesc.touched || EmpresaForm.controls.flotaDesc.dirty)"
+                class="ion-padding-start">
+                El campo tiene que tener al menos 10 caracteres.
+              </p>
+              <p *ngIf="EmpresaForm.controls.flotaDesc.errors?.maxlength && (EmpresaForm.controls.flotaDesc.touched || EmpresaForm.controls.flotaDesc.dirty)"
+                class="ion-padding-start">
+                El campo tiene que tener maximo 100 caracteres.
+              </p>
+            </ion-text>
+
+            <ion-item class="ion-margin-bottom">
+              <ion-input type="number" min="1" pattern="^[0-9]+" placeholder="Cantidad de flotas"
+                formControlName="flotaCant"></ion-input>
+            </ion-item>
+            <ion-text color="danger">
+              <p *ngIf="EmpresaForm.controls.flotaCant.errors?.required && (EmpresaForm.controls.flotaCant.touched || EmpresaForm.controls.flotaCant.dirty)"
+                class="ion-padding-start">
+                El campo es obligatorio.
+              </p>
+              <p *ngIf="EmpresaForm.controls.flotaCant.errors?.pattern && (EmpresaForm.controls.flotaCant.touched || EmpresaForm.controls.flotaCant.dirty)"
+                class="ion-padding-start">
+                El campo solo recibe valores numericos
+              </p>
+            </ion-text>
+          </ion-list>
+          <div style="text-align: center;">
+            <ion-button type="button" [disabled]="!isReadyToEmpresaSend || isLoading" (click)="tabSiguiente2()">
+              Siguiente</ion-button>
+          </div>
+        </form>
+      </div>
+      <!-- ContactForm -->
+      <div class="tab-pane fade" id="nav-contacto" role="tabpanel" aria-labelledby="nav-contacto-tab">
+        <form class="form-pers" [formGroup]="UsuarioForm" (ngSubmit)="guardarDatos()">
+          <ion-list>
+            <ion-item class="ion-margin-bottom">
+              <ion-label text-wrap style="margin-left: 5px; text-align: center;">
+                <ion-text>
+                  <div *ngIf="UsuarioForm.value.avatar !== null && UsuarioForm.value.avatar !== ''" class="thumnails">
+                    <div class="list-thumbnail">
+                      <div align="center">
+                        <img [src]="UsuarioForm.value.avatar.url" [alt]="UsuarioForm.value.avatar.alt"
+                          style="width: 100px; height: 100px;      -moz-border-radius: 50%; -webkit-border-radius: 50%; border-radius: 50%;">
+                      </div>
+                    </div>
+                  </div>
+                  <label *ngIf="isBrowser">
+                    <ion-button type="button" shape="round" color="secondary">
+                      <ion-icon slot="start" name="images"></ion-icon>
+                      <ion-text style="padding-left: 5px;">Seleccione foto</ion-text>
+                    </ion-button>
+                    <input type="file" style="display: none;" (change)="selectFilesAvatar($event)">
+                  </label>
+                  <ion-button *ngIf="!isBrowser" type="button" shape="round" color="secondary"
+                    (click)="selectFilesAvatar('false')">
+                    <ion-icon slot="start" name="images"></ion-icon>
+                    <ion-text style="padding-left: 5px;">Seleccione foto</ion-text>
+                  </ion-button>
+                </ion-text>
+              </ion-label>
+            </ion-item>
+            <ion-text color="danger">
+              <p *ngIf="UsuarioForm.controls.avatar.errors?.required && (UsuarioForm.controls.avatar.touched || UsuarioForm.controls.avatar.dirty)"
+                class="ion-padding-start">
+                El campo es obligatorio.
+              </p>
+            </ion-text>
+            <ion-item class="ion-margin-bottom">
+              <ion-input type="text" placeholder="Nombre" formControlName="nombre"></ion-input>
+            </ion-item>
+            <ion-text color="danger">
+              <p *ngIf="UsuarioForm.controls.nombre.errors?.required && (UsuarioForm.controls.nombre.touched || UsuarioForm.controls.nombre.dirty)"
+                class="ion-padding-start">
+                El campo es obligatorio.
+              </p>
+              <p *ngIf="UsuarioForm.controls.nombre.errors?.minlength && (UsuarioForm.controls.nombre.touched || UsuarioForm.controls.nombre.dirty)"
+                class="ion-padding-start">
+                El campo tiene que tener al menos 4 caracteres.
+              </p>
+              <p *ngIf="UsuarioForm.controls.nombre.errors?.maxlength && (UsuarioForm.controls.nombre.touched || UsuarioForm.controls.nombre.dirty)"
+                class="ion-padding-start">
+                El campo tiene que tener maximo 50 caracteres.
+              </p>
+            </ion-text>
+            <ion-item class="ion-margin-bottom">
+              <ion-input type="text" placeholder="Apellido paterno" formControlName="ApPaterno"></ion-input>
+            </ion-item>
+            <ion-text color="danger">
+              <p *ngIf="UsuarioForm.controls.ApPaterno.errors?.required && (UsuarioForm.controls.ApPaterno.touched || UsuarioForm.controls.ApPaterno.dirty)"
+                class="ion-padding-start">
+                El campo es obligatorio.
+              </p>
+              <p *ngIf="UsuarioForm.controls.ApPaterno.errors?.minlength && (UsuarioForm.controls.ApPaterno.touched || UsuarioForm.controls.ApPaterno.dirty)"
+                class="ion-padding-start">
+                El campo tiene que tener al menos 4 caracteres.
+              </p>
+              <p *ngIf="UsuarioForm.controls.ApPaterno.errors?.maxlength && (UsuarioForm.controls.ApPaterno.touched || UsuarioForm.controls.ApPaterno.dirty)"
+                class="ion-padding-start">
+                El campo tiene que tener maximo 50 caracteres.
+              </p>
+            </ion-text>
+            <ion-item class="ion-margin-bottom">
+              <ion-input type="text" placeholder="Apellido materno" formControlName="ApMaterno">
+              </ion-input>
+            </ion-item>
+            <ion-text color="danger">
+              <p *ngIf="UsuarioForm.controls.ApMaterno.errors?.required && (UsuarioForm.controls.ApMaterno.touched || UsuarioForm.controls.ApMaterno.dirty)"
+                class="ion-padding-start">
+                El campo es obligatorio.
+              </p>
+              <p *ngIf="UsuarioForm.controls.ApMaterno.errors?.minlength && (UsuarioForm.controls.ApMaterno.touched || UsuarioForm.controls.ApMaterno.dirty)"
+                class="ion-padding-start">
+                El campo tiene que tener al menos 4 caracteres.
+              </p>
+              <p *ngIf="UsuarioForm.controls.ApMaterno.errors?.maxlength && (UsuarioForm.controls.ApMaterno.touched || UsuarioForm.controls.ApMaterno.dirty)"
+                class="ion-padding-start">
+                El campo tiene que tener maximo 50 caracteres.
+              </p>
+            </ion-text>
+            <ion-item class="ion-margin-bottom">
+              <ion-input type="text" placeholder="RUT" formControlName="rut"></ion-input>
+            </ion-item>
+            <ion-text color="danger">
+              <p *ngIf="UsuarioForm.controls.rut.errors?.required && (UsuarioForm.controls.rut.touched || UsuarioForm.controls.rut.dirty)"
+                class="ion-padding-start">
+                El campo es obligatorio.
+              </p>
+              <p *ngIf="UsuarioForm.controls.rut.errors?.minlength && (UsuarioForm.controls.rut.touched || UsuarioForm.controls.rut.dirty)"
+                class="ion-padding-start">
+                El campo tiene que tener al menos 9 caracteres.
+              </p>
+              <p *ngIf="UsuarioForm.controls.rut.errors?.maxlength && (UsuarioForm.controls.rut.touched || UsuarioForm.controls.rut.dirty)"
+                class="ion-padding-start">
+                El campo tiene que tener maximo 10 caracteres.
+              </p>
+              <p *ngIf="UsuarioForm.controls.rut.errors?.invalidRut && (UsuarioForm.controls.rut.touched || UsuarioForm.controls.rut.dirty)"
+                class="ion-padding-start">
+                El rut es invalido
+              </p>
+            </ion-text>
+
+
+            <ion-item class="ion-margin-bottom">
+              <ion-input disabled type="text" placeholder="Celular" [value]="user?.celular"></ion-input>
+            </ion-item>
+
+            <ion-item class="ion-margin-bottom">
+              <ion-input type="text" placeholder="Cargo" formControlName="cargo"></ion-input>
+            </ion-item>
+            <ion-text color="danger">
+              <p *ngIf="UsuarioForm.controls.cargo.errors?.required && (UsuarioForm.controls.cargo.touched || UsuarioForm.controls.cargo.dirty)"
+                class="ion-padding-start">
+                El campo es obligatorio.
+              </p>
+              <p *ngIf="UsuarioForm.controls.cargo.errors?.minlength && (UsuarioForm.controls.cargo.touched || UsuarioForm.controls.cargo.dirty)"
+                class="ion-padding-start">
+                El campo tiene que tener al menos 8 caracteres.
+              </p>
+              <p *ngIf="UsuarioForm.controls.cargo.errors?.maxlength && (UsuarioForm.controls.cargo.touched || UsuarioForm.controls.cargo.dirty)"
+                class="ion-padding-start">
+                El campo tiene que tener maximo 50 caracteres.
+              </p>
+            </ion-text>
+
+            <ion-item>
+              <ion-label>Tipo usuario</ion-label>
+              <ion-select formControlName="tipoUsuario">
+                <ion-select-option value="">*</ion-select-option>
+                <ion-select-option *ngFor="let i of listTipoUsers" [value]="i.paramID">{{i.nombre}}</ion-select-option>
+              </ion-select>
+            </ion-item>
+            <ion-text color="danger">
+              <p *ngIf="UsuarioForm.controls.tipoUsuario.errors?.required && (UsuarioForm.controls.tipoUsuario.touched || UsuarioForm.controls.tipoUsuario.dirty)"
+                class="ion-padding-start">
+                El campo es obligatorio.
+              </p>
+            </ion-text>
+          </ion-list>
+          <div style="text-align: center;">
+            <ion-button type="button" [disabled]="!isReadyToUsuarioSend || isLoading" (click)="guardarDatos()">Registrar
+            </ion-button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <app-titulo-auth [tipo]="1"></app-titulo-auth>
+</ion-content>
+
+
+<app-footer></app-footer>

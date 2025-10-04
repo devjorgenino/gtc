@@ -1,0 +1,42 @@
+[
+    {
+      "name": "Mis Datos",
+      "icon": "assets/img/data.png",
+      "redirecTo": "/dashaboard"
+    },
+    {
+      "name": "Mi Flota",
+      "icon": "assets/img/flota.png",
+      "redirecTo": "/dashaboard"
+    },
+    {
+      "name": "Ofertas",
+      "icon": "assets/img/refers.png",
+      "redirecTo": "/dashaboard"
+    },
+    {
+      "name": "Servicios Referidos",
+      "icon": "assets/img/servicesref.png",
+      "redirecTo": "/dashaboard"
+    },
+    {
+      "name": "Mis Referidos",
+      "icon": "assets/img/refers.png",
+      "redirecTo": "/dashaboard"
+    },
+    {
+      "name": "Mis puntos GTC",
+      "icon": "assets/img/points.png",
+      "redirecTo": "/dashaboard"
+    },
+    {
+      "name": "Carga de Combustible",
+      "icon": "assets/img/carga.png",
+      "redirecTo": "/dashaboard"
+    },
+    {
+      "name": "Servicios en proceso",
+      "icon": "assets/img/services.png",
+      "redirecTo": "/dashaboard"
+    }
+  ]

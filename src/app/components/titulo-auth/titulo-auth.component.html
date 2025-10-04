@@ -1,0 +1,12 @@
+<div class="footer-form">
+  <div *ngIf="tipo == 0">
+    <p>¿No tienes cuenta?</p>
+    <p (click)="irRegister()"><b>¡Registrate aqui!</b></p>
+    <br>
+    <p (click)="irResetClave()"><b>Recuperar contraseña</b></p>
+  </div>
+  <div *ngIf="tipo == 1">
+    <p>¿Ya tienes cuenta?</p>
+    <p  (click)="irLogin()"><b>¡Ingresa aqui!</b></p>
+  </div>
+</div>

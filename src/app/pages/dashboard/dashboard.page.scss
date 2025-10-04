@@ -1,0 +1,89 @@
+.espacioIconos{
+    margin: 20px;
+}
+.tamacuedro{
+    width: 140px;
+    height: 83px;
+}
+.hero-image {
+    // background-image: url("/assets/img/sidebarmenu.png");
+    background-image: linear-gradient(
+      180deg, #1d5e9fad 100%,
+      rgb(255, 255, 255, 0) 100%
+    ), url('/assets/img/sidebarmenu.png');
+    height: 125px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: relative;
+    z-index: 0;
+    // background: #0170A7;
+}
+
+
+.hero-text {
+  // background-color: #0170A7;
+  text-align: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  z-index: 1;
+}
+
+.img-card{
+  width: 30px;
+  height: 30px;
+  margin: auto;
+  margin-bottom: 5px !important;
+}
+
+.text-card{
+  font-weight: bold;
+  font-size: 11px;
+}
+
+
+.camera-hero{
+    font-size: 20px;
+    color: white;
+    margin-left: auto;
+    display: flex;
+    margin-right: 15px;
+    margin-top: 15px;;
+}
+
+ion-avatar {
+  background-color: white;
+}
+
+.data-user {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-content: center;
+    justify-content: flex-start;
+    align-items: center;
+    margin-left: 20px;
+    margin-top: -20px;
+}
+
+.data-user ion-label h1 {
+  color: white;
+  margin-left: 20px;
+}
+
+.data-user ion-label h2 {
+  color: white;
+  margin-left: 20px;
+}
+
+.badge-gtc{
+    color: white;
+    margin-left: auto;
+    display: flex;
+    margin-right: 15px;
+    margin-top: -15px;
+    width: 15%;
+}

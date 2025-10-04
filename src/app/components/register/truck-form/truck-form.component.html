@@ -1,0 +1,273 @@
+<form class="form-pers" [formGroup]="CamionForm" (ngSubmit)="tabSiguiente()">
+  <div class="alert alert-primary alert-dismissible fade show" role="alert">
+    <strong>Una vez registrado, podra administrar
+      más vehiculos si lo requiere.</strong>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+  <ion-list>
+    <ion-item class="ion-margin-bottom">
+      <ion-input type="text" placeholder="Patente" formControlName="patente"></ion-input>
+    </ion-item>
+    <ion-text color="danger">
+      <p *ngIf="CamionForm.controls.patente.errors?.required && (CamionForm.controls.patente.touched || CamionForm.controls.patente.dirty)"
+        class="ion-padding-start">
+        El campo es obligatorio.
+      </p>
+      <p *ngIf="CamionForm.controls.patente.errors?.maxlength && (CamionForm.controls.patente.touched || CamionForm.controls.patente.dirty)"
+        class="ion-padding-start">
+        El campo tiene que tener maximo 6 caracteres.
+      </p>
+      <p *ngIf="CamionForm.controls.patente.errors?.minlength && (CamionForm.controls.patente.touched || CamionForm.controls.patente.dirty)"
+        class="ion-padding-start">
+        El campo tiene que tener al menos 6 caracteres.
+      </p>
+      <p *ngIf="CamionForm.controls.patente.errors?.pattern && (CamionForm.controls.patente.touched || CamionForm.controls.patente.dirty)"
+        class="ion-padding-start">
+        Solo alfanúmericos.
+      </p>
+    </ion-text>
+
+    <ion-item class="ion-margin-bottom">
+      <ion-label>Marca</ion-label>
+      <ion-select formControlName="marca" [disabled]="isLoading"
+        (ionChange)="getTipoAutosList($any($event.target).value,'FLOTAMODELO')">
+        <ion-select-option value="">*</ion-select-option>
+        <ion-select-option *ngFor="let brand of brands; let i=index" [value]="brand.paramID">{{brand.nombre}}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+    <ion-text color="danger">
+      <p *ngIf="CamionForm.controls.marca.errors?.required && (CamionForm.controls.marca.touched || CamionForm.controls.marca.dirty)"
+        class="ion-padding-start">
+        El campo es obligatorio.
+      </p>
+    </ion-text>
+
+    <ion-item class="ion-margin-bottom">
+      <ion-label>Modelo</ion-label>
+      <ion-select formControlName="modelo" (ionChange)="getTipoAutosList($any($event.target).value,'FLOTATIPO')">
+        <ion-select-option value="">*</ion-select-option>
+        <ion-select-option *ngFor="let model of models; let i=index" [value]="model.paramID">{{model.nombre}}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+    <ion-text color="danger">
+      <p *ngIf="CamionForm.controls.modelo.errors?.required && (CamionForm.controls.modelo.touched || CamionForm.controls.modelo.dirty)"
+        class="ion-padding-start">
+        El campo es obligatorio.
+      </p>
+    </ion-text>
+
+    <ion-item class="ion-margin-bottom">
+      <ion-label>Tipo</ion-label>
+      <ion-select formControlName="tipoCamion">
+        <ion-select-option value="">*</ion-select-option>
+        <ion-select-option *ngFor="let type of types; let i=index" [value]="type.paramID">{{type.nombre}}
+        </ion-select-option>
+      </ion-select>
+    </ion-item>
+    <ion-text color="danger">
+      <p *ngIf="CamionForm.controls.tipoCamion.errors?.required && (CamionForm.controls.tipoCamion.touched || CamionForm.controls.tipoCamion.dirty)"
+        class="ion-padding-start">
+        El campo es obligatorio.
+      </p>
+    </ion-text>
+
+    <ion-item class="ion-margin-bottom">
+      <ion-input type="number" min="1970" placeholder="Año" formControlName="year"></ion-input>
+    </ion-item>
+    <ion-text color="danger">
+      <p *ngIf="CamionForm.controls.year.errors?.required && (CamionForm.controls.year.touched || CamionForm.controls.year.dirty)"
+        class="ion-padding-start">
+        El campo es obligatorio.
+      </p>
+      <p *ngIf="CamionForm.controls.year.errors?.pattern && (CamionForm.controls.year.touched || CamionForm.controls.year.dirty)"
+        class="ion-padding-start">
+        Solo númericos.
+      </p>
+    </ion-text>
+
+    <ion-item class="ion-margin-bottom">
+      <ion-input type="text" placeholder="Motor" formControlName="motor"></ion-input>
+    </ion-item>
+    <ion-text color="danger">
+      <p *ngIf="CamionForm.controls.motor.errors?.required && (CamionForm.controls.motor.touched || CamionForm.controls.motor.dirty)"
+        class="ion-padding-start">
+        El campo es obligatorio.
+      </p>
+      <p *ngIf="CamionForm.controls.motor.errors?.minlength && (CamionForm.controls.motor.touched || CamionForm.controls.motor.dirty)"
+        class="ion-padding-start">
+        El campo tiene que tener al menos 5 caracteres.
+      </p>
+      <p *ngIf="CamionForm.controls.motor.errors?.maxlength && (CamionForm.controls.motor.touched || CamionForm.controls.motor.dirty)"
+        class="ion-padding-start">
+        El campo tiene que tener maximo 100 caracteres.
+      </p>
+      <p *ngIf="CamionForm.controls.motor.errors?.pattern && (CamionForm.controls.motor.touched || CamionForm.controls.motor.dirty)"
+        class="ion-padding-start">
+        El campo solo acepta alfanumericos
+      </p>
+    </ion-text>
+
+    <ion-item class="ion-margin-bottom">
+      <ion-input type="text" placeholder="Chasis" formControlName="chasis"></ion-input>
+    </ion-item>
+    <ion-text color="danger">
+      <p *ngIf="CamionForm.controls.chasis.errors?.required && (CamionForm.controls.chasis.touched || CamionForm.controls.chasis.dirty)"
+        class="ion-padding-start">
+        El campo es obligatorio.
+      </p>
+      <p *ngIf="CamionForm.controls.chasis.errors?.minlength && (CamionForm.controls.chasis.touched || CamionForm.controls.chasis.dirty)"
+        class="ion-padding-start">
+        El campo tiene que tener al menos 5 caracteres.
+      </p>
+      <p *ngIf="CamionForm.controls.chasis.errors?.maxlength && (CamionForm.controls.chasis.touched || CamionForm.controls.chasis.dirty)"
+        class="ion-padding-start">
+        El campo tiene que tener maximo 100 caracteres.
+      </p>
+      <p *ngIf="CamionForm.controls.chasis.errors?.pattern && (CamionForm.controls.chasis.touched || CamionForm.controls.chasis.dirty)"
+        class="ion-padding-start">
+        El campo solo acepta alfanumericos
+      </p>
+    </ion-text>
+
+    <ion-item class="ion-margin-bottom">
+      <ion-label text-wrap style="margin-left: 5px; text-align: center;">
+        <ion-text>
+          <div *ngIf="CamionForm.value.fotografiaCamion !== null && CamionForm.value.fotografiaCamion !== ''"
+            class="thumnails">
+            <div class="list-thumbnail">
+              <div align="center">
+                <img [src]="CamionForm.value.fotografiaCamion.url" [alt]="CamionForm.value.fotografiaCamion.alt"
+                  style="width: 100px; height: 100px;      -moz-border-radius: 50%; -webkit-border-radius: 50%; border-radius: 50%;">
+              </div>
+            </div>
+          </div>
+          <label *ngIf="isBrowser">
+            <ion-button type="button" shape="round" color="secondary">
+              <ion-icon slot="start" name="images"></ion-icon>
+              <ion-text style="padding-left: 5px;">Fotografia camión</ion-text>
+            </ion-button>
+            <input type="file" style="display: none;" (change)="selectFilesCamion($event,'fotografiaCamion',11)">
+          </label>
+          <ion-button *ngIf="!isBrowser" type="button" shape="round" color="secondary"
+            (click)="selectFilesCamion('false','fotografiaCamion',11)">
+            <ion-icon slot="start" name="images"></ion-icon>
+            <ion-text style="padding-left: 5px;">Fotografia camión</ion-text>
+          </ion-button>
+        </ion-text>
+      </ion-label>
+    </ion-item>
+    <ion-text color="danger">
+      <p *ngIf="CamionForm.controls.fotografiaCamion.errors?.required && (CamionForm.controls.fotografiaCamion.touched || CamionForm.controls.fotografiaCamion.dirty)"
+        class="ion-padding-start">
+        El campo es obligatorio.
+      </p>
+    </ion-text>
+
+    <ion-item class="ion-margin-bottom">
+      <ion-label text-wrap style="margin-left: 5px; text-align: center;">
+        <ion-text>
+          <div *ngIf="CamionForm.value.padron !== null && CamionForm.value.padron !== ''" class="thumnails">
+            <div class="list-thumbnail">
+              <div align="center">
+                <img [src]="CamionForm.value.padron.url" [alt]="CamionForm.value.padron.alt"
+                  style="width: 100px; height: 100px;      -moz-border-radius: 50%; -webkit-border-radius: 50%; border-radius: 50%;">
+
+              </div>
+            </div>
+          </div>
+          <label *ngIf="isBrowser">
+            <ion-button type="button" shape="round" color="secondary">
+              <ion-icon slot="start" name="images"></ion-icon>
+              <ion-text style="padding-left: 5px;">Seleccione Padron</ion-text>
+            </ion-button>
+            <input type="file" style="display: none;" (change)="selectFilesCamion($event,'padron',12)">
+          </label>
+          <ion-button *ngIf="!isBrowser" type="button" shape="round" color="secondary"
+            (click)="selectFilesCamion('false','padron',12)">
+            <ion-icon slot="start" name="images"></ion-icon>
+            <ion-text style="padding-left: 5px;">Seleccione Padron</ion-text>
+          </ion-button>
+        </ion-text>
+      </ion-label>
+    </ion-item>
+    <ion-text color="danger">
+      <p *ngIf="CamionForm.controls.padron.errors?.required && (CamionForm.controls.padron.touched || CamionForm.controls.padron.dirty)"
+        class="ion-padding-start">
+        El campo es obligatorio.
+      </p>
+    </ion-text>
+
+    <ion-item class="ion-margin-bottom">
+      <ion-label text-wrap style="margin-left: 5px; text-align: center;">
+        <ion-text>
+          <div *ngIf="CamionForm.value.seguro !== null && CamionForm.value.seguro !== ''" class="thumnails">
+            <div class="list-thumbnail">
+              <div align="center">
+                <img [src]="CamionForm.value.seguro.url" [alt]="CamionForm.value.seguro.alt"
+                  style="width: 100px; height: 100px;      -moz-border-radius: 50%; -webkit-border-radius: 50%; border-radius: 50%;">
+              </div>
+            </div>
+          </div>
+          <label *ngIf="isBrowser">
+            <ion-button type="button" shape="round" color="secondary">
+              <ion-icon slot="start" name="images"></ion-icon>
+              <ion-text style="padding-left: 5px;">Seleccione seguro</ion-text>
+            </ion-button>
+            <input type="file" style="display: none;" (change)="selectFilesCamion($event,'seguro',13)">
+          </label>
+          <ion-button *ngIf="!isBrowser" type="button" shape="round" color="secondary"
+            (click)="selectFilesCamion('false','seguro',13)">
+            <ion-icon slot="start" name="images"></ion-icon>
+            <ion-text style="padding-left: 5px;">Seleccione seguro</ion-text>
+          </ion-button>
+        </ion-text>
+      </ion-label>
+    </ion-item>
+    <ion-text color="danger">
+      <p *ngIf="CamionForm.controls.seguro.errors?.required && (CamionForm.controls.seguro.touched || CamionForm.controls.seguro.dirty)"
+        class="ion-padding-start">
+        El campo es obligatorio.
+      </p>
+    </ion-text>
+
+    <ion-item class="ion-margin-bottom">
+      <ion-label text-wrap style="margin-left: 5px; text-align: center;">
+        <ion-text>
+          <div *ngIf="CamionForm.value.revision !== null && CamionForm.value.revision !== ''" class="thumnails">
+            <div class="list-thumbnail">
+              <div align="center">
+                <img [src]="CamionForm.value.revision.url" [alt]="CamionForm.value.revision.alt"
+                  style="width: 100px; height: 100px;      -moz-border-radius: 50%; -webkit-border-radius: 50%; border-radius: 50%;">
+              </div>
+            </div>
+          </div>
+          <label *ngIf="isBrowser">
+            <ion-button type="button" shape="round" color="secondary">
+              <ion-icon slot="start" name="images"></ion-icon>
+              <ion-text style="padding-left: 5px;">Seleccione revisión</ion-text>
+            </ion-button>
+            <input type="file" style="display: none;" (change)="selectFilesCamion($event,'revision',14)">
+          </label>
+          <ion-button *ngIf="!isBrowser" type="button" shape="round" color="secondary"
+            (click)="selectFilesCamion('false','revision',14)">
+            <ion-icon slot="start" name="images"></ion-icon>
+            <ion-text style="padding-left: 5px;">Seleccione revisión</ion-text>
+          </ion-button>
+        </ion-text>
+      </ion-label>
+    </ion-item>
+    <ion-text color="danger">
+      <p *ngIf="CamionForm.controls.revision.errors?.required && (CamionForm.controls.revision.touched || CamionForm.controls.revision.dirty)"
+        class="ion-padding-start">
+        El campo es obligatorio.
+      </p>
+    </ion-text>
+
+  </ion-list>
+  <div style="text-align: center;">
+    <ion-button type="button" (click)="tabSiguiente()" [disabled]="!isReadyToCamionSend || isLoading">Siguiente
+    </ion-button>
+  </div>
+</form>

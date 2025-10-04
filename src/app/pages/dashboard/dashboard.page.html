@@ -1,0 +1,47 @@
+<app-header [titulo]="'Bienvenido a GTC Partners'"></app-header>
+
+<ion-content>
+
+
+  <div class="hero-image">
+    <ion-row>
+      <ion-col size="12">
+        <ion-icon name="camera" class="camera-hero"></ion-icon>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col size="12">
+        <div class="data-user">
+          <ion-avatar>
+            <img src="/assets/img/avatar.png" />
+          </ion-avatar>
+          <div>
+            <ion-label>
+              <h1>Rodrigo Barrios C.</h1>
+              <h2>rbarrios@gmail.com</h2>
+            </ion-label>
+          </div>
+        </div>
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col size="12">
+        <ion-badge color="success" mode="ios" class="badge-gtc">80 GTC</ion-badge>
+      </ion-col>
+    </ion-row>
+  </div>
+
+
+  <ion-row class="espacioIconos">
+    <ion-col size="6" *ngFor="let c of Componentes | async " [routerLink]="c.redirecTo">
+      <ion-card color="primary" class="tamacuedro">
+        <ion-card-content class="ion-text-center">
+          <ion-img src="{{c.icon}}" class="img-card"></ion-img>
+          <ion-label class="text-card">{{c.name}}</ion-label>
+        </ion-card-content>
+      </ion-card>
+    </ion-col>
+    <ion-col></ion-col>
+  </ion-row>
+
+</ion-content>
